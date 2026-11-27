@@ -39,6 +39,8 @@ function recalc() {
     const paperSelect = document.getElementById("card-paper");
     const colorSelect = document.getElementById("card-color");
     const priceOutput = document.getElementById("final-price");
+    
+    const previewImg = document.getElementById("card-preview");
 
     const qty = Math.max(30, Number(qtyInput.value) || 0);
     const sheets = Math.ceil(qty / 30);
@@ -49,6 +51,11 @@ function recalc() {
     const total = color.file + paperPrice * sheets + color.print * sheets;
 
     priceOutput.textContent = total.toLocaleString("ru-RU");
+
+    if (previewImg) {
+        const fileName = colorSelect.value.replace("-", "_") + ".png";
+        previewImg.src = "assets/" + fileName;
+    }
 }
 
 document.querySelector(".calc").addEventListener("input", recalc);
